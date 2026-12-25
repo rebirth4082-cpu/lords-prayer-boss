@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko" class="host">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14103a">
+<title>진행자 화면 · 유혹·악의 벽 물리치기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="host-body">
+
+  <!-- 밤하늘 배경 -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__stars sky__stars--a"></div>
+    <div class="sky__stars sky__stars--b"></div>
+    <div class="sky__glow"></div>
+  </div>
+
+  <div class="host-frame" id="hostFrame">
+
+    <!-- ======================= 로비 ======================= -->
+    <main class="screen screen--lobby" id="screenLobby" data-screen="lobby">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__text">
+            <span class="brand__church">대구칠곡중앙교회 다니엘 초등부</span>
+            <span class="brand__event">겨울성경학교 1월 22일 ~ 23일</span>
+          </span>
+        </div>
+        <div class="topbar__tools">
+          <span class="badge badge--mode" id="modeBadge">데모 모드</span>
+          <button class="icon-btn" id="soundBtn" type="button" aria-label="소리 끄기">🔊</button>
+          <button class="btn btn--gear" id="settingsBtn" type="button">⚙ 설정</button>
+        </div>
+      </header>
+
+      <div class="lobby">
+        <section class="lobby__left">
+          <div class="hero">
+            <p class="eyebrow"><span class="eyebrow__chip">주기도문 빛 파티</span> 협동 보스전</p>
+            <h1 class="hero__title">유혹·악의 벽 <span class="hero__title-gold">물리치기</span></h1>
+            <p class="hero__sub">기도의 빛을 모아 먹구름 벽을 무찔러요! 휴대폰을 흔들거나 화면을 콕콕 눌러 공격!</p>
+          </div>
+
+          <div class="card qr-card">
+            <div class="qr-card__qr">
+              <div class="qr-frame" id="qrBox" role="img" aria-label="참여 QR 코드"></div>
+            </div>
+            <div class="qr-card__info">
+              <p class="qr-card__label">휴대폰으로 참여하기</p>
+              <div class="qr-card__steps">
+                <span>① 카메라로 QR 찍기</span>
+                <span>② 닉네임 정하기</span>
+                <span>③ 방에 등장!</span>
+              </div>
+              <div class="room-code-row">
+                <span class="room-code-label">방 코드</span>
+                <strong class="room-code" id="roomCode">0000</strong>
+              </div>
+              <p class="join-url" id="joinUrl"></p>
+              <p class="qr-hint" id="modeHint"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lobby__right">
+          <div class="card roster-card">
+            <div class="roster-card__head">
+              <h2>빛의 용사들 <span class="roster-card__spark">✨</span></h2>
+              <span class="count-pill" id="playerCount">0명 접속</span>
+            </div>
+            <div class="roster" id="roster"></div>
+            <div class="roster-empty" id="rosterEmpty">
+              <div class="roster-empty__icon" aria-hidden="true">📱</div>
+              <p>QR 코드를 찍고 들어오면<br>여기에 용사들이 모여요!</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="controls" id="lobbyControls">
+        <div class="optgroup">
+          <span class="optgroup__label">벽 체력</span>
+          <div class="seg" id="difficultySeg" role="group" aria-label="벽 체력">
+            <button type="button" class="seg__btn" data-hp="1500">쉬움 <em>1,500</em></button>
+            <button type="button" class="seg__btn is-active" data-hp="3000">보통 <em>3,000</em></button>
+            <button type="button" class="seg__btn" data-hp="5000">도전 <em>5,000</em></button>
+          </div>
+        </div>
+        <div class="optgroup">
+          <span class="optgroup__label">제한 시간</span>
+          <div class="seg" id="timerSeg" role="group" aria-label="제한 시간">
+            <button type="button" class="seg__btn" data-time="60">60초</button>
+            <button type="button" class="seg__btn is-active" data-time="90">90초</button>
+            <button type="button" class="seg__btn" data-time="120">120초</button>
+          </div>
+        </div>
+        <label class="switch" for="virtualToggle">
+          <input type="checkbox" id="virtualToggle">
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="switch__text">가상 친구 19명<em>혼자서도 20명처럼 테스트</em></span>
+        </label>
+        <button class="btn btn--gold btn--start" id="startBtn" type="button" disabled>
+          <span class="btn--start__label">게임 시작!</span>
+          <span class="btn--start__sub" id="startSub">학생을 기다리는 중…</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- ======================= 전투 ======================= -->
+    <main class="screen screen--battle" id="screenBattle" data-screen="battle" hidden>
+      <header class="topbar topbar--battle">
+        <div class="brand brand--sm">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__text">
+            <span class="brand__church">대구칠곡중앙교회 다니엘 초등부</span>
+            <span class="brand__event">겨울성경학교 1월 22일 ~ 23일</span>
+          </span>
+        </div>
+        <div class="topbar__tools">
+          <span class="pill pill--step" id="battlePhaseTag">1단계 · 일용할 양식</span>
+          <span class="pill">방 코드 <b id="battleRoom">0000</b></span>
+          <span class="badge badge--mode" id="battleModeBadge">데모 모드</span>
+          <button class="icon-btn" id="battleSoundBtn" type="button" aria-label="소리 끄기">🔊</button>
+        </div>
+      </header>
+
+      <section class="verse-banner verse-banner--p0" id="verseBanner" aria-live="polite">
+        <span class="verse-banner__step" id="verseStep">1단계</span>
+        <p class="verse-banner__text" id="verseText">“오늘 우리에게 일용할 양식을 주시옵고”</p>
+      </section>
+
+      <section class="stage">
+        <aside class="card side-card mvp-card">
+          <h2 class="side-card__title">빛의 용사 <span>TOP 3</span></h2>
+          <ol class="mvp-list" id="mvpList"></ol>
+          <div class="side-card__foot"><b id="battlePlayers">0</b>명이 함께 비추는 중</div>
+        </aside>
+
+        <div class="arena">
+          <div class="arena__fx" aria-hidden="true">
+            <div class="rays"></div>
+            <div class="cloud cloud--1"></div>
+            <div class="cloud cloud--2"></div>
+            <div class="cloud cloud--3"></div>
+            <div class="cloud cloud--4"></div>
+            <div class="arena__beams" id="beamLayer"></div>
+            <div class="arena__boss" id="bossWrap"></div>
+            <div class="burst-flash" id="burstFlash"></div>
+          </div>
+          <div class="arena__popups" id="popupLayer" aria-hidden="true"></div>
+
+          <div class="hp-module">
+            <div class="hp-module__top">
+              <span class="hp-module__name">유혹·악의 벽 체력</span>
+              <span class="hp-module__nums"><b id="hpPct">100%</b> <em id="hpNums">3,000 / 3,000</em></span>
+            </div>
+            <div class="hpbar hpbar--big">
+              <div class="hpbar__fill" id="hpFill" style="width:100%"></div>
+              <div class="hpbar__shine"></div>
+              <i class="hpbar__tick" style="left:66%"></i>
+              <i class="hpbar__tick" style="left:33%"></i>
+            </div>
+            <div class="hp-legend">
+              <span style="left:17%">1단계</span>
+              <span style="left:49.5%">2단계</span>
+              <span style="left:83%">3단계</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-stack">
+          <div class="card side-card timer-card">
+            <div class="timer-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="timer-ring__bg" cx="60" cy="60" r="52"/>
+                <circle class="timer-ring__arc" id="timerArc" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="timer-ring__text"><b id="timerText">01:30</b></div>
+            </div>
+            <p class="timer-card__label">남은 시간</p>
+          </div>
+          <div class="card side-card tip-card">
+            <p class="tip-card__title">📳 흔들어서 공격!</p>
+            <p class="tip-card__body">휴대폰을 흔들거나<br>큰 버튼을 콕콕 누르세요</p>
+          </div>
+        </aside>
+      </section>
+
+      <div class="phase-flash" id="phaseFlash" aria-hidden="true"></div>
+
+      <footer class="battle-foot">
+        <span class="battle-foot__brand">대구칠곡중앙교회 다니엘 초등부 · 겨울성경학교 1월 22일 ~ 23일</span>
+        <button class="link-btn" id="toLobbyBtn" type="button">← 로비로 돌아가기</button>
+      </footer>
+    </main>
+
+    <!-- ======================= 결과 ======================= -->
+    <main class="screen screen--result" id="screenResult" data-screen="result" hidden>
+      <div class="result__fx" aria-hidden="true">
+        <div class="result__burst"></div>
+        <div class="result__rays"></div>
+        <div class="confetti-layer" id="confettiLayer"></div>
+      </div>
+
+      <header class="result__brand">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <div class="brand__text brand__text--center">
+          <span class="brand__church">대구칠곡중앙교회 다니엘 초등부</span>
+          <span class="brand__event">겨울성경학교 1월 22일 ~ 23일</span>
+        </div>
+        <span class="brand__mark" aria-hidden="true">✦</span>
+      </header>
+
+      <div class="result__main">
+        <section class="result__hero">
+          <p class="eyebrow" id="resultEyebrow">주기도문 빛 파티 · 완료!</p>
+          <h1 class="result__title" id="resultTitle">빅토리!</h1>
+          <h2 class="result__subtitle" id="resultSubtitle">유혹과 악의 벽을 무찔렀어요!</h2>
+          <blockquote class="victory-verse" id="victoryVerse">“나라와 권세와 영광이 아버지께 영원히 있사옵나이다. 아멘!”</blockquote>
+          <p class="result__meta" id="resultMeta"></p>
+          <button class="btn btn--gold btn--again" id="againBtn" type="button">다시 하기 (새 라운드) ↻</button>
+        </section>
+
+        <section class="result__board">
+          <div class="podium" id="podium"></div>
+          <div class="card leaderboard">
+            <div class="leaderboard__head">
+              <h3>전체 순위</h3>
+              <span class="count-pill" id="rankCount">0명</span>
+            </div>
+            <ol class="leaderboard__list" id="leaderboardList"></ol>
+          </div>
+        </section>
+      </div>
+
+      <footer class="battle-foot battle-foot--result">
+        <span class="battle-foot__brand">대구칠곡중앙교회 다니엘 초등부 · 겨울성경학교 1월 22일 ~ 23일</span>
+        <span class="battle-foot__tip">“다시 하기”를 누르면 같은 방으로 새 라운드가 준비돼요</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ======================= 진행자 설정 ======================= -->
+  <div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal__backdrop" data-close="1"></div>
+    <div class="modal__card">
+      <header class="modal__head">
+        <h2 id="settingsTitle">⚙ 진행자 설정</h2>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="닫기">✕</button>
+      </header>
+
+      <section class="modal__sec">
+        <h3>실시간 모드 <small>Firebase Realtime Database</small></h3>
+        <p class="modal__desc">학생 <b>휴대폰 여러 대</b>와 연결하려면 Firebase 데이터베이스 주소를 넣어 주세요. 비워 두면 <b>데모 모드</b>(같은 브라우저 창끼리 연결)로 동작해요.</p>
+        <label class="field">
+          <span class="field__label">databaseURL</span>
+          <input type="url" id="dbUrlInput" placeholder="https://내-프로젝트-default-rtdb.asia-southeast1.firebasedatabase.app" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="modal__row">
+          <button class="btn btn--gold" id="saveDbBtn" type="button">저장하고 연결</button>
+          <button class="btn btn--ghost" id="clearDbBtn" type="button">데모 모드로 되돌리기</button>
+        </div>
+        <p class="modal__status" id="dbStatus"></p>
+        <p class="modal__hint">주소는 이 브라우저에만 저장되고, QR 링크에도 함께 담겨 학생 휴대폰이 자동으로 연결돼요. 자세한 방법은 <b>FIREBASE_SETUP.md</b> 참고!</p>
+      </section>
+
+      <section class="modal__sec">
+        <h3>방 정리</h3>
+        <p class="modal__desc">접속 명단과 점수를 모두 지워요. (처음부터 새로 시작할 때)</p>
+        <button class="btn btn--ghost" id="resetRoomBtn" type="button">명단·점수 초기화</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="game-data.js"></script>
+  <script src="qrcode.min.js"></script>
+  <script src="game-audio.js"></script>
+  <script src="sync.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

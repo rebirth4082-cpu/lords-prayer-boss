@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" class="player">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14103a">
+<title>유혹·악의 벽 물리치기 · 주기도문 빛 파티</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  /* ?mode=host 로 들어오면 곧바로 진행자(프로젝터) 화면으로 */
+  if (new URLSearchParams(location.search).get('mode') === 'host') {
+    location.replace('host.html' + location.search);
+  }
+</script>
+</head>
+<body class="player-body">
+
+  <!-- 밤하늘 배경 -->
+  <div class="sky sky--mobile" aria-hidden="true">
+    <div class="sky__stars sky__stars--a"></div>
+    <div class="sky__stars sky__stars--b"></div>
+    <div class="sky__glow"></div>
+  </div>
+
+  <!-- ======================= 1) 랜딩 ======================= -->
+  <main class="p-screen p-landing" id="viewLanding" hidden>
+    <header class="p-brand">
+      <span class="p-brand__mark" aria-hidden="true">✦</span>
+      <span class="p-brand__church">대구칠곡중앙교회 다니엘 초등부</span>
+      <span class="p-brand__event">겨울성경학교 1월 22일 ~ 23일</span>
+    </header>
+
+    <section class="landing__hero">
+      <div class="landing__mascot" id="landingMascot" aria-hidden="true"></div>
+      <p class="eyebrow eyebrow--center"><span class="eyebrow__chip">주기도문 빛 파티</span> 협동 보스전</p>
+      <h1 class="landing__title">유혹·악의 벽<br><span>물리치기!</span></h1>
+      <p class="landing__sub">기도의 빛을 모아<br>먹구름 벽을 무찔러요!</p>
+    </section>
+
+    <section class="landing__cta">
+      <button class="btn btn--gold btn--huge" id="goJoinBtn" type="button">방 코드로 참여하기</button>
+      <a class="btn btn--ghost btn--host" href="host.html">진행자 화면 열기 →</a>
+    </section>
+
+    <p class="p-foot">대구칠곡중앙교회 다니엘 초등부 · 겨울성경학교 1월 22일 ~ 23일</p>
+  </main>
+
+  <!-- ======================= 2) 입장 ======================= -->
+  <main class="p-screen p-join" id="viewJoin" hidden>
+    <header class="p-brand p-brand--join">
+      <span class="p-brand__mark" aria-hidden="true">✦</span>
+      <span class="p-brand__church">대구칠곡중앙교회 다니엘 초등부</span>
+      <span class="p-brand__event">겨울성경학교 1월 22일 ~ 23일</span>
+    </header>
+
+    <div class="join__head">
+      <p class="eyebrow eyebrow--center"><span class="eyebrow__chip">빛의 용사 입장</span></p>
+      <h1 class="join__title">누구로 참여할까요?</h1>
+      <p class="join__sub">닉네임과 빛의 문장을 골라 주세요!</p>
+    </div>
+
+    <form class="join-card" id="joinForm" novalidate>
+      <div class="join-card__room">
+        <span class="join-card__roomlabel">방 코드</span>
+        <div class="room-input-wrap" id="roomInputWrap">
+          <input class="room-input" id="roomInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" aria-label="4자리 방 코드" autocomplete="off">
+        </div>
+        <div class="room-chip" id="roomChip" hidden>
+          <b id="roomChipCode">0000</b>
+          <button type="button" class="link-btn" id="changeRoomBtn">바꾸기</button>
+        </div>
+      </div>
+
+      <label class="join-field" for="nameInput">
+        <span class="join-field__label">닉네임 <em>최대 8글자</em></span>
+        <input class="join-field__input" id="nameInput" maxlength="8" placeholder="예) 빛의용사" autocomplete="off" enterkeyhint="done">
+      </label>
+
+      <div class="join-field">
+        <span class="join-field__label">빛의 문장 고르기</span>
+        <div class="emblem-picker" id="emblemPicker" role="radiogroup" aria-label="빛의 문장"></div>
+      </div>
+
+      <p class="join-error" id="joinError" role="alert"></p>
+
+      <button class="btn btn--gold btn--big" id="joinBtn" type="submit">입장하기! ✨</button>
+    </form>
+
+    <p class="join-tip">진행자 선생님이 화면에 띄운 QR을 찍으면<br>방 코드가 자동으로 채워져요.</p>
+    <p class="p-foot">대구칠곡중앙교회 다니엘 초등부 · 겨울성경학교 1월 22일 ~ 23일</p>
+  </main>
+
+  <!-- ======================= 3) 플레이 ======================= -->
+  <main class="p-screen p-play" id="viewPlay" hidden>
+    <header class="p-play__top">
+      <div class="p-who">
+        <span class="p-who__emb" id="pEmblem"></span>
+        <span class="p-who__text">
+          <b id="pName">용사</b>
+          <span>방 코드 <span id="pRoom">0000</span></span>
+        </span>
+      </div>
+      <button class="icon-btn icon-btn--dark" id="pSoundBtn" type="button" aria-label="소리 끄기">🔊</button>
+    </header>
+
+    <section class="p-boss">
+      <p class="p-verse" id="pVerse">“오늘 우리에게 일용할 양식을 주시옵고”</p>
+      <div class="p-boss__art" id="pBossArt" aria-hidden="true"></div>
+      <div class="p-hp">
+        <div class="p-hp__row">
+          <span class="p-hp__name">유혹·악의 벽</span>
+          <span class="p-hp__pct" id="pHpPct">100%</span>
+        </div>
+        <div class="hpbar hpbar--mobile">
+          <div class="hpbar__fill" id="pHpFill" style="width:100%"></div>
+          <i class="hpbar__tick" style="left:66%"></i>
+          <i class="hpbar__tick" style="left:33%"></i>
+        </div>
+        <div class="p-hp__row p-hp__row--foot">
+          <span class="p-timer" id="pTimer">⏱ 01:30</span>
+          <span class="p-phase" id="pPhase">1단계 · 일용할 양식</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-stats">
+      <div class="p-stat"><span class="p-stat__label">내가 보낸 빛</span><b class="p-stat__num" id="pMyScore">0</b></div>
+      <div class="p-stat p-stat--combo"><span class="p-stat__label">콤보</span><b class="p-stat__num" id="pCombo">0</b></div>
+      <div class="p-stat"><span class="p-stat__label">공격 횟수</span><b class="p-stat__num" id="pMyHits">0</b></div>
+    </section>
+
+    <section class="p-attack">
+      <div class="combo-pop" id="comboPop" aria-hidden="true">콤보 ×5!</div>
+      <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+      <button class="smash" id="smashBtn" type="button" aria-label="빛으로 공격!">
+        <span class="smash__glow" aria-hidden="true"></span>
+        <span class="smash__label">빛으로<br>공격!</span>
+        <span class="smash__sub">콕콕 눌러요</span>
+      </button>
+    </section>
+
+    <section class="p-sensor">
+      <button class="btn btn--sensor" id="sensorBtn" type="button">📳 흔들기 센서 켜기</button>
+      <p class="p-sensor__hint" id="sensorHint">버튼을 누르거나 휴대폰을 흔들어 공격!</p>
+    </section>
+
+    <!-- 상태 오버레이: 대기 / 승리 / 시간 종료 -->
+    <div class="p-overlay" id="pOverlay" hidden>
+      <div class="p-overlay__card" id="pOverlayCard">
+        <p class="p-overlay__brand">대구칠곡중앙교회 다니엘 초등부 · 겨울성경학교 1월 22일 ~ 23일</p>
+        <div class="p-overlay__art" id="overlayArt" aria-hidden="true"></div>
+        <h2 class="p-overlay__title" id="overlayTitle">준비 완료!</h2>
+        <p class="p-overlay__verse" id="overlayVerse"></p>
+        <p class="p-overlay__sub" id="overlaySub">선생님이 게임을 시작하길 기다리는 중이에요…</p>
+        <div class="p-overlay__dots" id="overlayDots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="p-overlay__stats" id="overlayStats"></div>
+        <p class="p-overlay__wait" id="overlayWait" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="game-data.js"></script>
+  <script src="game-audio.js"></script>
+  <script src="sync.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
