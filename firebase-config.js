@@ -15,5 +15,5 @@
 
 window.LPB_FIREBASE_CONFIG = {
   // 예시: "https://daniel-lords-prayer-default-rtdb.asia-southeast1.firebasedatabase.app"
-  databaseURL: ""
+  databaseURL: "https://daniel-lords-prayer-default-rtdb.asia-southeast1.firebasedatabase.app"
 };
